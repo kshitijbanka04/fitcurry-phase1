@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: var(--font-dm-sans), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background: #F8F5F0;
+    color: #1A1815;
+  }
+  body {
+    background: #F8F5F0;
+    min-height: 100vh;
+    /* subtle grain texture for editorial feel */
+    background-image:
+      radial-gradient(rgba(26, 24, 21, 0.025) 1px, transparent 1px);
+    background-size: 3px 3px;
+  }
+  ::selection {
+    background: #B8462C;
+    color: #F8F5F0;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .grain::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.32'/%3E%3C/svg%3E");
+    opacity: 0.45;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+  }
+}
